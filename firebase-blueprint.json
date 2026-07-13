@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "LegalAidRequest": {
+      "title": "LegalAidRequest",
+      "description": "Data permohonan bantuan hukum gratis",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nik": { "type": "string" },
+        "phone": { "type": "string" },
+        "category": { "type": "string" },
+        "address": { "type": "string" },
+        "chronology": { "type": "string" },
+        "status": { "type": "string" },
+        "statusRemarks": { "type": "string" },
+        "assignedLawyer": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "evidenceFileName": { "type": "string" },
+        "evidenceFileSize": { "type": "string" }
+      },
+      "required": ["id", "name", "nik", "phone", "category", "address", "chronology", "status", "createdAt", "updatedAt"]
+    },
+    "DigitalArchive": {
+      "title": "DigitalArchive",
+      "description": "Dokumen hukum digital di rutan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "uploadedAt": { "type": "string" },
+        "fileSize": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "title", "category", "description", "uploadedBy", "uploadedAt", "fileSize", "downloadUrl"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Log aktivitas sistem dan jejak digital petugas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "ipAddress": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "email", "role", "action", "details"]
+    },
+    "IKMEntry": {
+      "title": "IKMEntry",
+      "description": "Data survei kepuasan masyarakat (IKM)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "name": { "type": "string" },
+        "serviceSpeed": { "type": "number" },
+        "transparency": { "type": "number" },
+        "usability": { "type": "number" },
+        "friendliness": { "type": "number" },
+        "comments": { "type": "string" }
+      },
+      "required": ["id", "createdAt", "name", "serviceSpeed", "transparency", "usability", "friendliness", "comments"]
+    },
+    "WorkspaceConfig": {
+      "title": "WorkspaceConfig",
+      "description": "Konfigurasi integrasi Google Workspace (Sheets, Drive, Forms, dan Gmail)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "spreadsheetId": { "type": "string" },
+        "spreadsheetName": { "type": "string" },
+        "lastSpreadsheetSync": { "type": "string" },
+        "driveFolderId": { "type": "string" },
+        "driveFolderName": { "type": "string" },
+        "formId": { "type": "string" },
+        "formUrl": { "type": "string" },
+        "lastFormSync": { "type": "string" },
+        "autosync": { "type": "boolean" },
+        "updatedAt": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "GmailLog": {
+      "title": "GmailLog",
+      "description": "Catatan log email yang terkirim melalui Gmail API",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "to": { "type": "string" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "sentAt": { "type": "string" },
+        "sentBy": { "type": "string" }
+      },
+      "required": ["id", "to", "subject", "sentAt"]
+    }
+  },
+  "firestore": {
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/LegalAidRequest" },
+      "description": "Koleksi permohonan bantuan hukum"
+    },
+    "/archives/{archiveId}": {
+      "schema": { "$ref": "#/entities/DigitalArchive" },
+      "description": "Koleksi dokumen hukum digital"
+    },
+    "/audit_logs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Koleksi log aktivitas sistem dan audit trail"
+    },
+    "/ikm_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/IKMEntry" },
+      "description": "Koleksi survei kepuasan masyarakat (IKM)"
+    },
+    "/workspace_configs/{configId}": {
+      "schema": { "$ref": "#/entities/WorkspaceConfig" },
+      "description": "Koleksi konfigurasi Google Workspace"
+    },
+    "/gmail_logs/{logId}": {
+      "schema": { "$ref": "#/entities/GmailLog" },
+      "description": "Koleksi log pengiriman email via Gmail API"
+    }
+  }
+}

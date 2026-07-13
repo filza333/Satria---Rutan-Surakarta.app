@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Hanken Grotesk", sans-serif;
+  --font-mono: "Geist", monospace;
+
+  --color-gold-deep: #7a590b;
+  --color-gold-primary: #b38b3d;
+  --color-gold-dark: #5e4200;
+  --color-gold-light: #eedfc5;
+  --color-gold-cream: #fdfaf4;
+  
+  --color-navy-dark: #0f1a37;
+  --color-navy-primary: #121c2a;
+  --color-navy-medium: #535d7e;
+  --color-navy-light: #e6eeff;
+  --color-navy-slate: #dee9fc;
+
+  --color-ivory: #f8f9ff;
+  --color-gray-soft: #f1f5f9;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Sophisticated Dark Theme Color Definitions and Helper Overrides */
+.dark {
+  --color-ivory: #080d1a;
+  --color-navy-primary: #f1f5f9;
+  --color-navy-dark: #040810;
+  --color-navy-medium: #94a3b8;
+  --color-navy-light: #162238;
+  --color-navy-slate: #24324a;
+  --color-gray-soft: #141c2c;
+  --color-gold-cream: #121724;
+
+  --color-gold-deep: #eedfc5;
+  --color-gold-primary: #e2b04c;
+  
+  background-color: #080d1a !important;
+  color: #f1f5f9 !important;
+}
+
+/* Global utility class adjustments for dark mode */
+.dark .bg-white {
+  background-color: #121a2c !important;
+  color: #f1f5f9 !important;
+}
+
+/* Ensure navbar adapts beautifully */
+.dark nav {
+  background-color: rgba(18, 26, 44, 0.95) !important;
+  border-color: rgba(36, 50, 74, 0.6) !important;
+}
+
+.dark nav .bg-white {
+  background-color: #121a2c !important;
+}
+
+/* Modal and inputs adjustments */
+.dark input, 
+.dark textarea, 
+.dark select {
+  background-color: #162238 !important;
+  border-color: #24324a !important;
+  color: #f1f5f9 !important;
+}
+
+.dark input::placeholder, 
+.dark textarea::placeholder {
+  color: rgba(148, 163, 184, 0.6) !important;
+}
+
+/* Table cells */
+.dark td, 
+.dark th {
+  border-bottom-color: #24324a !important;
+}
+
+.dark thead tr {
+  background-color: #162238 !important;
+}
+
+/* Fix text colors */
+.dark .text-slate-900,
+.dark .text-slate-850,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-600,
+.dark .text-gray-500,
+.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+.dark .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: #24324a !important;
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-navy-slate\/30,
+.dark .border-navy-slate\/20,
+.dark .border-navy-slate\/40 {
+  border-color: #24324a !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-gold-cream\/10 {
+  background-color: #101625 !important;
+}
+
+@layer utilities {
+  .texture-batik {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b38b3d' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .shadow-ambient {
+    box-shadow: 0 12px 32px -4px rgba(22, 33, 62, 0.08);
+  }
+  
+  .shadow-gold-soft {
+    box-shadow: 0 8px 24px -4px rgba(122, 89, 11, 0.15);
+  }
+}
+
+/* Custom scrollbar and overall elegant feel */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Orange Pulse Animation for warnings in Tables when SLA is nearing 14-day limit */
+@keyframes pulse-orange {
+  0%, 100% {
+    background-color: rgba(249, 115, 22, 0.04) !important;
+  }
+  50% {
+    background-color: rgba(249, 115, 22, 0.16) !important;
+  }
+}
+
+@keyframes pulse-orange-dark {
+  0%, 100% {
+    background-color: rgba(249, 115, 22, 0.05) !important;
+  }
+  50% {
+    background-color: rgba(249, 115, 22, 0.24) !important;
+  }
+}
+
+.animate-pulse-orange {
+  animation: pulse-orange 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+.dark .animate-pulse-orange {
+  animation: pulse-orange-dark 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+.border-left-orange-sla {
+  border-left: 4px solid #f97316 !important;
+}
+
+/* SLA Breached (>14 days) custom glowing red blinking border & subtle glitch animation */
+@keyframes border-blink-red {
+  0%, 100% {
+    border-left-color: rgba(220, 38, 38, 1);
+    background-color: rgba(220, 38, 38, 0.08);
+    box-shadow: inset 4px 0 0 0 rgba(220, 38, 38, 1), 0 0 8px rgba(220, 38, 38, 0.25);
+  }
+  50% {
+    border-left-color: rgba(239, 68, 68, 0.4);
+    background-color: rgba(220, 38, 38, 0.02);
+    box-shadow: inset 4px 0 0 0 rgba(239, 68, 68, 0.4), 0 0 0px rgba(220, 38, 38, 0);
+  }
+}
+
+@keyframes border-blink-red-dark {
+  0%, 100% {
+    border-left-color: rgba(239, 68, 68, 1);
+    background-color: rgba(127, 29, 29, 0.35);
+    box-shadow: inset 4px 0 0 0 rgba(239, 68, 68, 1), 0 0 10px rgba(239, 68, 68, 0.35);
+  }
+  50% {
+    border-left-color: rgba(239, 68, 68, 0.3);
+    background-color: rgba(127, 29, 29, 0.1);
+    box-shadow: inset 4px 0 0 0 rgba(239, 68, 68, 0.3), 0 0 0px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes glitch-subtle {
+  0%, 94%, 100% {
+    transform: translate(0, 0);
+    filter: hue-rotate(0deg);
+  }
+  95% {
+    transform: translate(-1px, 0.5px);
+    filter: hue-rotate(8deg);
+  }
+  96% {
+    transform: translate(1px, -0.5px);
+    filter: hue-rotate(-8deg);
+  }
+  97% {
+    transform: translate(0, 0);
+  }
+}
+
+.animate-sla-breached {
+  animation: border-blink-red 3s cubic-bezier(0.4, 0, 0.6, 1) infinite, glitch-subtle 6s steps(1) infinite !important;
+}
+
+.dark .animate-sla-breached {
+  animation: border-blink-red-dark 3s cubic-bezier(0.4, 0, 0.6, 1) infinite, glitch-subtle 6s steps(1) infinite !important;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(201, 161, 74, 0.4)); }
+  50% { opacity: 0.85; filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.6)); }
+}
+
+/* Smooth global transition for professional theme toggling */
+html,
+body,
+nav,
+main,
+div:not(.no-theme-transition),
+button,
+span,
+h1, h2, h3, h4, h5, h6,
+p,
+table, tr, td, th,
+section,
+header,
+footer {
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              color 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+
+

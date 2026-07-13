@@ -1,0 +1,8 @@
+{
+  "name": "Copy of SATRIA - Rutan Surakarta",
+  "description": "Sistem Administrasi Terpadu Registrasi, Informasi, dan Arsip Rutan Kelas I Surakarta",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
